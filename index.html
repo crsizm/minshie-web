@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Minshie · Offline Desktop &amp; Mobile Companion</title>
-  <meta name="description" content="Minshie is an offline desktop and mobile companion with 6 original pixel-chibi characters (10 coat variants), audio-gated Cinema Mode, procedural ambient mixer, and built-in Pixel Studio.">
-  <meta property="og:title" content="Minshie · Offline Desktop &amp; Mobile Companion">
-  <meta property="og:description" content="6 original pixel-chibi companions (10 coats), Cinema popcorn mode, offline ambient mixer, and Pixel Studio. One-time on Steam PC, free on Android.">
+  <title>Minshie · Cozy Offline Companion for Android</title>
+  <meta name="description" content="Minshie is a free offline pixel-chibi companion for Android with 6 characters (10 coat variants), audio-gated Cinema Mode, procedural ambient sound mixer, and Pixel Studio. PC version coming later.">
+  <meta property="og:title" content="Minshie · Cozy Offline Companion for Android">
+  <meta property="og:description" content="6 original pixel-chibi companions (10 coats), Cinema popcorn mode, offline ambient mixer, and Pixel Studio. Free on Android, PC version coming later.">
   <meta property="og:image" content="assets/steam/main_capsule_1232x706.png">
   <meta name="theme-color" content="#F8F4EE">
   <style>
@@ -14,16 +14,11 @@
       --bg: #F8F4EE;
       --surface: #FFFDF9;
       --surface-alt: #F0E9DF;
-      --surface-high: #E5DDD0;
       --border: #DCD2C4;
       --accent: #B33B59;
       --on-accent: #FFFFFF;
       --accent-soft: #F8E3E8;
       --sage: #2F6F4E;
-      --on-sage: #FFFFFF;
-      --sage-soft: #E2F0E8;
-      --amber: #9C5E14;
-      --amber-soft: #F9ECDA;
       --text: #241D1F;
       --text-2: #5A4E52;
       --text-muted: #6B5E62;
@@ -37,16 +32,11 @@
       --bg: #1A171B;
       --surface: #231F25;
       --surface-alt: #2C2730;
-      --surface-high: #37303C;
       --border: #3B3340;
       --accent: #EB889D;
       --on-accent: #210F14;
       --accent-soft: #3C252D;
       --sage: #82BC98;
-      --on-sage: #102016;
-      --sage-soft: #203227;
-      --amber: #F0BA68;
-      --amber-soft: #3A2D1B;
       --text: #F5EFE7;
       --text-2: #C2B5BC;
       --text-muted: #A698A0;
@@ -140,7 +130,7 @@
     }
 
     /* Hero */
-    .hero { padding: 34px 0 28px; border-bottom: 1px solid var(--border); }
+    .hero { padding: 30px 0 28px; border-bottom: 1px solid var(--border); }
     .hero-grid {
       display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       gap: 28px; align-items: start;
@@ -155,7 +145,8 @@
     .hero-lead {
       margin: 0 0 20px; color: var(--text-2); font-size: 15px; max-width: 54ch;
     }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 18px; }
+    .muted-note { margin: 0; font-size: 13px; color: var(--text-muted); }
     .fact-list {
       display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none;
       margin: 0; padding: 14px 0 0; border-top: 1px solid var(--border);
@@ -231,12 +222,10 @@
       display: flex; flex-direction: column; gap: 10px;
     }
     .control-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .stage-note {
-      font-size: 12px; color: var(--text-muted); margin: 0;
-    }
+    .stage-note { font-size: 12px; color: var(--text-muted); margin: 0; }
 
     /* Sections */
-    .section { padding: 36px 0; border-bottom: 1px solid var(--border); }
+    .section { padding: 34px 0; border-bottom: 1px solid var(--border); }
     .section-head { margin-bottom: 18px; }
     .section-head h2 {
       margin: 0 0 4px; font-size: clamp(21px, 2.6vw, 26px); letter-spacing: -0.02em;
@@ -309,52 +298,25 @@
     }
     .mixer-row {
       display: grid; grid-template-columns: 96px 1fr 44px; align-items: center; gap: 10px;
-      font-size: 13px; color: var(--text);
+      font-size: 13px; color: var(--text); min-height: 44px;
     }
-    .mixer-row input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 36px; }
+    .mixer-row input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 44px; }
     .mixer-val { text-align: right; font-family: var(--font-mono); font-size: 12px; color: var(--text-2); }
 
-    .clarify-note {
-      margin: 14px 0 0; padding: 12px 14px; background: var(--surface-alt);
-      border-left: 3px solid var(--sage); border-radius: 0 var(--r-ctrl) var(--r-ctrl) 0;
-      font-size: 13px; color: var(--text-2);
+    /* Download CTA Section */
+    .download-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-card); padding: 22px 20px;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
     }
-
-    /* Pricing & Patreon */
-    .compare-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+    .download-card h2 {
+      margin: 0; font-size: clamp(21px, 2.6vw, 26px); letter-spacing: -0.02em;
     }
-    .plan-meta { font-size: 12px; font-weight: 600; color: var(--sage); margin-bottom: 4px; }
-    .price-line { display: flex; align-items: baseline; gap: 10px; margin: 10px 0 12px; }
-    .price-big { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
-    .price-note { font-size: 13px; color: var(--text-2); }
-    .check-list {
-      list-style: none; margin: 0 0 16px; padding: 12px 0 0; border-top: 1px solid var(--border);
-      display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--text-2);
+    .download-actions {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
     }
-    .check-list li { display: flex; align-items: flex-start; gap: 8px; }
-    .check-mark { color: var(--sage); font-weight: 700; flex-shrink: 0; }
-    .plan-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .tier-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
-    }
-    .tier-price { font-size: 18px; font-weight: 700; color: var(--accent); margin: 4px 0 8px; }
-    .patreon-cta-row { margin-top: 16px; }
-
-    /* Press Kit */
-    .kit-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
-    }
-    .kit-item {
-      margin: 0; background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--r-card); overflow: hidden;
-    }
-    .kit-item img { width: 100%; height: auto; }
-    .kit-item figcaption {
-      display: flex; justify-content: space-between; gap: 8px;
-      padding: 10px 14px; border-top: 1px solid var(--border);
-      font-size: 13px; color: var(--text-2);
+    .feedback-line {
+      margin: 2px 0 0; font-size: 14px; color: var(--text-2);
     }
 
     /* Footer */
@@ -363,31 +325,10 @@
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 18px;
     }
 
-    /* Modal */
-    .modal-backdrop[hidden] { display: none; }
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 80;
-      background: rgba(16, 13, 18, 0.65);
-      display: flex; align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal-card {
-      width: 100%; max-width: 480px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: var(--r-card); padding: 18px;
-    }
-    .modal-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin-bottom: 10px;
-    }
-    .modal-head h3 { margin: 0; font-size: 17px; }
-    .modal-card p { margin: 0 0 16px; color: var(--text-2); font-size: 14px; }
-    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
     /* Responsive Breakpoints (360px / 390px / 412px / Tablet) */
     @media (max-width: 920px) {
       .nav-links { display: none; }
-      .hero-grid, .feature-grid, .compare-grid, .tier-grid, .kit-grid, .mixer-grid {
-        grid-template-columns: 1fr;
-      }
+      .hero-grid, .feature-grid, .mixer-grid { grid-template-columns: 1fr; }
       .surface-box.span-2 { grid-column: auto; }
     }
     @media (max-width: 420px) {
@@ -423,8 +364,7 @@
         <ul class="nav-links">
           <li><a href="#mascots" data-i18n="nav_mascots">Mascots</a></li>
           <li><a href="#features" data-i18n="nav_features">Features</a></li>
-          <li><a href="#pricing" data-i18n="nav_pricing">PC &amp; Android</a></li>
-          <li><a href="#presskit" data-i18n="nav_press">Press kit</a></li>
+          <li><a href="#download" data-i18n="nav_download">Download</a></li>
         </ul>
       </nav>
 
@@ -452,23 +392,23 @@
     <section id="top" class="hero">
       <div class="container hero-grid">
         <div>
-          <p class="hero-kicker" data-i18n="eyebrow">Windows PC &amp; Android · Local storage only</p>
-          <h1 data-i18n="hero_title">A cozy desk buddy that watches movies with you.</h1>
+          <p class="hero-kicker" data-i18n="eyebrow">Android (Free now) · Steam PC (Later)</p>
+          <h1 data-i18n="hero_title">A cozy screen buddy that watches movies with you.</h1>
           <p class="hero-lead" data-i18n="hero_lead">
-            Minshie brings 6 original pixel-chibi companions (10 coat variants), automatic popcorn Cinema Mode, offline Rain and Fireplace soundscapes, interactive toys, and a built-in Pixel Studio. One fair price on Steam PC, free on Android.
+            Minshie brings 6 original pixel-chibi companions (10 coat variants), automatic popcorn Cinema Mode, offline Rain and Fireplace soundscapes, interactive toys, and a built-in Pixel Studio.
           </p>
           <div class="hero-cta">
-            <button type="button" class="btn btn-primary" data-open-steam-modal data-i18n="cta_steam">Steam PC · $6.99 (Soon)</button>
-            <a href="https://drive.google.com/uc?export=download&id=1SWHNeBcTge0g4zK-pP8WmtC0oNS7q50w" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="cta_android">Download Android APK (Free)</a>
+            <a href="https://drive.google.com/uc?export=download&id=1SWHNeBcTge0g4zK-pP8WmtC0oNS7q50w" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="cta_android">Download Android APK (Free)</a>
+            <a href="#mascots" class="btn btn-secondary" data-i18n="cta_browse">Browse mascots</a>
           </div>
           <ul class="fact-list">
-            <li><span class="fact-dot" aria-hidden="true"></span><span data-i18n="trust_cpu">0% CPU in fullscreen games</span></li>
+            <li><span class="fact-dot" aria-hidden="true"></span><span data-i18n="trust_free">Free on Android, no ads</span></li>
             <li><span class="fact-dot" aria-hidden="true"></span><span data-i18n="trust_perm">0 internet permissions on Android</span></li>
             <li><span class="fact-dot" aria-hidden="true"></span><span data-i18n="trust_lang">10 languages built in</span></li>
           </ul>
         </div>
 
-        <div class="sandbox-panel" aria-label="Interactive Minshie live desktop preview">
+        <div class="sandbox-panel" aria-label="Interactive Minshie live preview">
           <div class="sandbox-head">
             <span class="sandbox-status">
               <span class="status-dot" aria-hidden="true"></span>
@@ -480,7 +420,7 @@
           <div id="stage" class="stage" data-pose="roam">
             <div class="mock-video" aria-hidden="true">
               <strong data-i18n="mock_playing">Now playing: Cozy Documentary</strong>
-              <span data-i18n="mock_sub">Click-through active (Ctrl+Alt+C to snooze)</span>
+              <span data-i18n="mock_sub">Click-through active (Quick Tile or 5-tap to snooze)</span>
             </div>
 
             <div id="actor" class="actor" role="button" tabindex="0" aria-label="Pet active mascot for bonus XP">
@@ -510,7 +450,7 @@
       <div class="container">
         <div class="section-head">
           <h2 data-i18n="roster_title">6 original companions (10 coat variants)</h2>
-          <p data-i18n="roster_sub">Pick any companion or coat variant to test them on the live stage above. All characters include Cinema popcorn poses and Shimeji .ZIP compatibility.</p>
+          <p data-i18n="roster_sub">Pick any companion or coat variant to test them on the live stage above. Every coat includes Cinema popcorn poses.</p>
         </div>
         <div id="roster-grid" class="roster-grid" role="group" aria-label="Choose mascot"></div>
       </div>
@@ -520,13 +460,13 @@
       <div class="container">
         <div class="section-head">
           <h2 data-i18n="feat_title">Built for focus, movies, and pixel art</h2>
-          <p data-i18n="feat_sub">Native C# WPF on Windows and Kotlin Compose on Android with zero cloud dependencies.</p>
+          <p data-i18n="feat_sub">Offline-first with zero accounts or cloud dependencies.</p>
         </div>
 
         <div class="feature-grid">
           <article class="surface-box span-2">
             <h3 data-i18n="f_ambient_title">Offline procedural ambient soundscape mixer</h3>
-            <p data-i18n="f_ambient_body">Blend Rain, Fireplace, Cafe hum, and Lofi chimes synthesized live with zero external audio packs. Automatically pauses in fullscreen games so CPU drops to 0%.</p>
+            <p data-i18n="f_ambient_body">Blend Rain, Fireplace, Cafe hum, and Lofi chimes synthesized live with zero external audio packs.</p>
             <div class="mixer-panel" aria-label="Interactive Web Audio ambient soundscape preview">
               <div class="control-row">
                 <button type="button" id="audio-toggle" class="btn btn-primary btn-sm" aria-pressed="false" data-i18n="audio_play">Preview soundscape</button>
@@ -545,127 +485,27 @@
           </article>
 
           <article class="surface-box">
-            <h3 data-i18n="f_cinema_title">Audio-gated Cinema Mode (PC &amp; Android)</h3>
-            <p data-i18n="f_cinema_body">Video players (YouTube, Netflix, Twitch, VLC) keep your companion in the corner with popcorn and click-through ghosting while audio plays. Snooze anytime with Ctrl+Alt+C, 5-tap, or Quick Tile.</p>
+            <h3 data-i18n="f_cinema_title">Audio-gated Cinema Mode</h3>
+            <p data-i18n="f_cinema_body">Video apps (YouTube, Netflix, Twitch, VLC) keep your companion in the corner with popcorn and click-through ghosting while audio plays. Snooze anytime via Quick Tile or 5-tap.</p>
           </article>
 
           <article class="surface-box">
-            <h3 data-i18n="f_toys_title">Desktop toys &amp; local milestones</h3>
-            <p data-i18n="f_toys_body">Toss a yarn ball or drop a boba treat onto your desktop. Mascots chase and nibble for XP, unlocking 7 local milestones with zero cloud FOMO or streak penalties.</p>
-          </article>
-
-          <article class="surface-box span-2">
-            <h3 data-i18n="f_studio_title">Pixel &amp; Style Studio + offline .ZIP export</h3>
-            <p data-i18n="f_studio_body">Draw crisp Nearest-Neighbor sprites (32/64/128px) with onion skinning, custom PNG accessories, and alignment offsets. Export a lossless .ZIP to transfer manually between PC and Android without an account.</p>
+            <h3 data-i18n="f_studio_title">Create &amp; Pixel Studio</h3>
+            <p data-i18n="f_studio_body">Draw crisp Nearest-Neighbor sprites (32/64/128px) with onion skinning, custom PNG accessories, and lossless Shimeji .ZIP export with zero account needed.</p>
           </article>
         </div>
-
-        <p class="clarify-note" data-i18n="clarify_rule">
-          Fullscreen video vs. fullscreen game: When watching fullscreen YouTube, Netflix, or VLC with active audio, Cinema Mode keeps your mascot in the corner without blocking clicks. When a fullscreen or borderless game runs on any monitor, Minshie pauses physics and audio at 0% CPU.
-        </p>
       </div>
     </section>
 
-    <section id="pricing" class="section">
+    <section id="download" class="section">
       <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="pricing_title">One-time PC pricing, free on Android</h2>
-          <p data-i18n="pricing_sub">No gacha, no subscriptions, and no mandatory accounts.</p>
-        </div>
-
-        <div class="compare-grid">
-          <div class="surface-box">
-            <div class="plan-meta">Windows 10 / 11 · Steam</div>
-            <h3>Minshie PC Edition</h3>
-            <div class="price-line">
-              <span class="price-big tnum">$6.99</span>
-              <span class="price-note" data-i18n="price_once">one-time purchase (regional pricing)</span>
-            </div>
-            <ul class="check-list">
-              <li><span class="check-mark" aria-hidden="true">&#10003;</span><span data-i18n="pc_b1">All 6 original companions (10 coat variants) + Shimeji .ZIP import</span></li>
-              <li><span class="check-mark" aria-hidden="true">&#10003;</span><span data-i18n="pc_b2">Audio-gated Cinema Mode (Ctrl+Alt+C snooze) and offline Ambient Mixer</span></li>
-              <li><span class="check-mark" aria-hidden="true">&#10003;</span><span data-i18n="pc_b3">Pixel Studio (32/64/128px), Style Studio, custom PNG accessories, toys</span></li>
-              <li><span class="check-mark" aria-hidden="true">&#10003;</span><span data-i18n="pc_b4">0% CPU sleep in fullscreen and UWP games across all monitors</span></li>
-            </ul>
-            <div class="plan-actions">
-              <button type="button" class="btn btn-primary btn-sm" data-open-steam-modal data-i18n="cta_steam_card">Steam status</button>
-              <a href="#presskit" class="btn btn-secondary btn-sm" data-i18n="steam_modal_press">View press kit</a>
-            </div>
+        <div class="download-card">
+          <h2 data-i18n="dl_title">Try Minshie on Android</h2>
+          <div class="download-actions">
+            <a href="https://drive.google.com/uc?export=download&id=1SWHNeBcTge0g4zK-pP8WmtC0oNS7q50w" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="cta_android">Download Android APK (Free)</a>
+            <p class="muted-note" data-i18n="pc_later">PC version: coming later</p>
           </div>
-
-          <div class="surface-box">
-            <div class="plan-meta">Android 8+ · Direct APK</div>
-            <h3>Minshie Android</h3>
-            <div class="price-line">
-              <span class="price-big" data-i18n="price_free">Free</span>
-              <span class="price-note" data-i18n="price_adfree">no ads · 0 internet permissions</span>
-            </div>
-            <ul class="check-list">
-              <li><span class="check-mark" aria-hidden="true">&#10003;</span><span data-i18n="and_b1">All 6 companions (10 coats) + manual offline .ZIP transfer</span></li>
-              <li><span class="check-mark" aria-hidden="true">&#10003;</span><span data-i18n="and_b2">Cinema Mode via foreground video app + audio detection (Quick Tile snooze)</span></li>
-              <li><span class="check-mark" aria-hidden="true">&#10003;</span><span data-i18n="and_b3">Offline PCM Ambient Mixer, Pomodoro timer, and custom PNG accessories</span></li>
-              <li><span class="check-mark" aria-hidden="true">&#10003;</span><span data-i18n="and_b4">Verifiable zero INTERNET permission in the APK manifest</span></li>
-            </ul>
-            <div class="plan-actions">
-              <a href="https://drive.google.com/uc?export=download&id=1SWHNeBcTge0g4zK-pP8WmtC0oNS7q50w" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="cta_android_card">Download APK (v2.2.1)</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="patreon_title">Community support (Patreon)</h2>
-          <p data-i18n="patreon_sub">Every feature and mascot stays unlocked for everyone. Patrons fund new free characters, translations, and monthly community raffles.</p>
-        </div>
-        <div class="tier-grid">
-          <div class="surface-box">
-            <h3 data-i18n="patreon_t1_name">Desk Buddy</h3>
-            <div class="tier-price tnum">$3 / month</div>
-            <p data-i18n="patreon_t1_desc">Name in offline Community Credits, Discord Supporter role, and early release notes.</p>
-          </div>
-          <div class="surface-box">
-            <h3 data-i18n="patreon_t2_name">Mochi &amp; Boba Club</h3>
-            <div class="tier-price tnum">$7 / month</div>
-            <p data-i18n="patreon_t2_desc">All Desk Buddy perks plus monthly free mascot and accessory voting and early .zip previews.</p>
-          </div>
-          <div class="surface-box">
-            <h3 data-i18n="patreon_t3_name">Pixel Atelier</h3>
-            <div class="tier-price tnum">$15 / month</div>
-            <p data-i18n="patreon_t3_desc">All Club perks plus raw layered mascot templates and monthly Community Mascot Raffle entry.</p>
-          </div>
-        </div>
-        <div class="patreon-cta-row">
-          <a href="https://www.patreon.com/minshie" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="cta_patreon">Support on Patreon</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="presskit" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="press_title">Steamworks press kit</h2>
-          <p data-i18n="press_sub">High-resolution store capsules and transparent wordmark for creators and press.</p>
-        </div>
-        <div class="kit-grid">
-          <figure class="kit-item">
-            <img src="assets/steam/main_capsule_1232x706.png" alt="Minshie Steam Main Capsule 1232 by 706" loading="lazy">
-            <figcaption><span>Main capsule</span><span class="tnum">1232 x 706 PNG</span></figcaption>
-          </figure>
-          <figure class="kit-item">
-            <img src="assets/steam/promo_poster_1920x1080.png" alt="Minshie Launch Poster 1920 by 1080" loading="lazy">
-            <figcaption><span>Launch poster</span><span class="tnum">1920 x 1080 PNG</span></figcaption>
-          </figure>
-          <figure class="kit-item">
-            <img src="assets/steam/header_capsule_920x430.png" alt="Minshie Steam Header Capsule 920 by 430" loading="lazy">
-            <figcaption><span>Header capsule</span><span class="tnum">920 x 430 PNG</span></figcaption>
-          </figure>
-          <figure class="kit-item">
-            <img src="assets/steam/library_hero_3840x1240.png" alt="Minshie Steam Library Hero 3840 by 1240" loading="lazy">
-            <figcaption><span>Library hero</span><span class="tnum">3840 x 1240 PNG</span></figcaption>
-          </figure>
+          <p class="feedback-line" data-i18n="feedback_line">Tried it? Tell us what confused you.</p>
         </div>
       </div>
     </section>
@@ -673,26 +513,10 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span><strong>Minshie</strong> · v2.2.1 · Native C# WPF (.NET 8) &amp; Kotlin Compose</span>
+      <span><strong>Minshie</strong> · v2.2.1 · Android (Kotlin Compose)</span>
       <span data-i18n="footer_meta">Local storage only. No network permission on Android.</span>
     </div>
   </footer>
-
-  <div id="steam-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="steam-modal-title" hidden>
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="steam-modal-title" data-i18n="steam_modal_title">Steam store page in review</h3>
-        <button type="button" id="steam-modal-close" class="btn btn-secondary btn-sm" data-i18n="steam_modal_close">Close</button>
-      </div>
-      <p data-i18n="steam_modal_body">
-        Minshie PC Edition ($6.99 one-time with regional pricing) is preparing for Steam release. While the store listing is being finalized, you can inspect the press kit or download the free Android APK right now.
-      </p>
-      <div class="modal-actions">
-        <a href="https://drive.google.com/uc?export=download&id=1SWHNeBcTge0g4zK-pP8WmtC0oNS7q50w" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="cta_android_card">Download APK (v2.2.1)</a>
-        <a href="#presskit" class="btn btn-secondary btn-sm" data-i18n="steam_modal_press">View press kit</a>
-      </div>
-    </div>
-  </div>
 
   <script>
 (() => {
@@ -749,121 +573,77 @@
 
   const I18N = {
     en: {
-      nav_mascots: 'Mascots', nav_features: 'Features', nav_pricing: 'PC & Android', nav_press: 'Press kit',
-      eyebrow: 'Windows PC & Android · Local storage only',
-      hero_title: 'A cozy desk buddy that watches movies with you.',
-      hero_lead: 'Minshie brings 6 original pixel-chibi companions (10 coat variants), automatic popcorn Cinema Mode, offline Rain and Fireplace soundscapes, interactive toys, and a built-in Pixel Studio. One fair price on Steam PC, free on Android.',
-      cta_steam: 'Steam PC · $6.99 (Soon)', cta_android: 'Download Android APK (Free)',
-      trust_cpu: '0% CPU in fullscreen games', trust_perm: '0 internet permissions on Android', trust_lang: '10 languages built in',
-      mock_playing: 'Now playing: Cozy Documentary', mock_sub: 'Click-through active (Ctrl+Alt+C to snooze)',
+      nav_mascots: 'Mascots', nav_features: 'Features', nav_download: 'Download',
+      eyebrow: 'Android (Free now) · Steam PC (Later)',
+      hero_title: 'A cozy screen buddy that watches movies with you.',
+      hero_lead: 'Minshie brings 6 original pixel-chibi companions (10 coat variants), automatic popcorn Cinema Mode, offline Rain and Fireplace soundscapes, interactive toys, and a built-in Pixel Studio.',
+      cta_android: 'Download Android APK (Free)', cta_browse: 'Browse mascots',
+      trust_free: 'Free on Android, no ads', trust_perm: '0 internet permissions on Android', trust_lang: '10 languages built in',
+      mock_playing: 'Now playing: Cozy Documentary', mock_sub: 'Click-through active (Quick Tile or 5-tap to snooze)',
       pose_roam: 'Roam', pose_cinema: 'Cinema', pose_music: 'Music', pose_sleep: 'Nap',
       toy_yarn: 'Throw yarn', toy_boba: 'Drop boba', toy_pet: 'Pet (+XP)',
       stage_note: 'Tap the mascot to pet, or toss a toy to watch them chase it.',
       roster_title: '6 original companions (10 coat variants)',
-      roster_sub: 'Pick any companion or coat variant to test them on the live stage above. All characters include Cinema popcorn poses and Shimeji .ZIP compatibility.',
+      roster_sub: 'Pick any companion or coat variant to test them on the live stage above. Every coat includes Cinema popcorn poses.',
       feat_title: 'Built for focus, movies, and pixel art',
-      feat_sub: 'Native C# WPF on Windows and Kotlin Compose on Android with zero cloud dependencies.',
+      feat_sub: 'Offline-first with zero accounts or cloud dependencies.',
       f_ambient_title: 'Offline procedural ambient soundscape mixer',
-      f_ambient_body: 'Blend Rain, Fireplace, Cafe hum, and Lofi chimes synthesized live with zero external audio packs. Automatically pauses in fullscreen games so CPU drops to 0%.',
+      f_ambient_body: 'Blend Rain, Fireplace, Cafe hum, and Lofi chimes synthesized live with zero external audio packs.',
       audio_play: 'Preview soundscape', audio_stop: 'Stop soundscape',
       preset_rain: 'Rainy study', preset_hearth: 'Hearth', preset_cafe: 'Cafe', preset_off: 'Mute',
       mix_rain: 'Rain', mix_fire: 'Fireplace', mix_cafe: 'Cafe hum', mix_chimes: 'Lofi chimes',
-      f_cinema_title: 'Audio-gated Cinema Mode (PC & Android)',
-      f_cinema_body: 'Video players (YouTube, Netflix, Twitch, VLC) keep your companion in the corner with popcorn and click-through ghosting while audio plays. Snooze anytime with Ctrl+Alt+C, 5-tap, or Quick Tile.',
-      f_toys_title: 'Desktop toys & local milestones',
-      f_toys_body: 'Toss a yarn ball or drop a boba treat onto your desktop. Mascots chase and nibble for XP, unlocking 7 local milestones with zero cloud FOMO or streak penalties.',
-      f_studio_title: 'Pixel & Style Studio + offline .ZIP export',
-      f_studio_body: 'Draw crisp Nearest-Neighbor sprites (32/64/128px) with onion skinning, custom PNG accessories, and alignment offsets. Export a lossless .ZIP to transfer manually between PC and Android without an account.',
-      clarify_rule: 'Fullscreen video vs. fullscreen game: When watching fullscreen YouTube, Netflix, or VLC with active audio, Cinema Mode keeps your mascot in the corner without blocking clicks. When a fullscreen or borderless game runs on any monitor, Minshie pauses physics and audio at 0% CPU.',
-      pricing_title: 'One-time PC pricing, free on Android',
-      pricing_sub: 'No gacha, no subscriptions, and no mandatory accounts.',
-      price_once: 'one-time purchase (regional pricing)', price_free: 'Free', price_adfree: 'no ads · 0 internet permissions',
-      pc_b1: 'All 6 original companions (10 coat variants) + Shimeji .ZIP import',
-      pc_b2: 'Audio-gated Cinema Mode (Ctrl+Alt+C snooze) and offline Ambient Mixer',
-      pc_b3: 'Pixel Studio (32/64/128px), Style Studio, custom PNG accessories, toys',
-      pc_b4: '0% CPU sleep in fullscreen and UWP games across all monitors',
-      and_b1: 'All 6 companions (10 coats) + manual offline .ZIP transfer',
-      and_b2: 'Cinema Mode via foreground video app + audio detection (Quick Tile snooze)',
-      and_b3: 'Offline PCM Ambient Mixer, Pomodoro timer, and custom PNG accessories',
-      and_b4: 'Verifiable zero INTERNET permission in the APK manifest',
-      cta_steam_card: 'Steam status', cta_android_card: 'Download APK (v2.2.1)',
-      patreon_title: 'Community support (Patreon)',
-      patreon_sub: 'Every feature and mascot stays unlocked for everyone. Patrons fund new free characters, translations, and monthly community raffles.',
-      patreon_t1_name: 'Desk Buddy', patreon_t1_desc: 'Name in offline Community Credits, Discord Supporter role, and early release notes.',
-      patreon_t2_name: 'Mochi & Boba Club', patreon_t2_desc: 'All Desk Buddy perks plus monthly free mascot and accessory voting and early .zip previews.',
-      patreon_t3_name: 'Pixel Atelier', patreon_t3_desc: 'All Club perks plus raw layered mascot templates and monthly Community Mascot Raffle entry.',
-      cta_patreon: 'Support on Patreon',
-      press_title: 'Steamworks press kit', press_sub: 'High-resolution store capsules and transparent wordmark for creators and press.',
+      f_cinema_title: 'Audio-gated Cinema Mode',
+      f_cinema_body: 'Video apps (YouTube, Netflix, Twitch, VLC) keep your companion in the corner with popcorn and click-through ghosting while audio plays. Snooze anytime via Quick Tile or 5-tap.',
+      f_studio_title: 'Create & Pixel Studio',
+      f_studio_body: 'Draw crisp Nearest-Neighbor sprites (32/64/128px) with onion skinning, custom PNG accessories, and lossless Shimeji .ZIP export with zero account needed.',
+      dl_title: 'Try Minshie on Android',
+      pc_later: 'PC version: coming later',
+      feedback_line: 'Tried it? Tell us what confused you.',
       footer_meta: 'Local storage only. No network permission on Android.',
-      steam_modal_title: 'Steam store page in review',
-      steam_modal_body: 'Minshie PC Edition ($6.99 one-time with regional pricing) is preparing for Steam release. While the store listing is being finalized, you can inspect the press kit or download the free Android APK right now.',
-      steam_modal_press: 'View press kit', steam_modal_close: 'Close',
       theme_dark: 'Dark', theme_light: 'Light'
     },
     tr: {
-      nav_mascots: 'Maskotlar', nav_features: 'Özellikler', nav_pricing: 'PC ve Android', nav_press: 'Basın kiti',
-      eyebrow: 'Windows PC ve Android · Yalnızca yerel depolama',
-      hero_title: 'Seninle film izleyen sıcak masaüstü arkadaşın.',
-      hero_lead: 'Minshie; 6 özgün pixel-chibi maskot (10 kürk varyantı), otomatik patlamış mısır Sinema Modu, çevrimdışı Yağmur ve Şömine ses mikseri, masaüstü oyuncakları ve dahili Piksel Stüdyosu sunar. Steam PC sürümü tek seferlik ücretli, Android tamamen ücretsiz.',
-      cta_steam: 'Steam PC · $6.99 (Yakında)', cta_android: 'Android APK indir (Ücretsiz)',
-      trust_cpu: 'Tam ekran oyunda %0 CPU', trust_perm: 'Android’de 0 internet izni', trust_lang: '10 dil dahili',
-      mock_playing: 'Şimdi oynatılıyor: Sıcak Belgesel', mock_sub: 'Tıklama geçirgenliği aktif (Ctrl+Alt+C ile ertele)',
+      nav_mascots: 'Maskotlar', nav_features: 'Özellikler', nav_download: 'İndir',
+      eyebrow: 'Android (Şimdi ücretsiz) · Steam PC (Yakında)',
+      hero_title: 'Seninle film izleyen sıcak ekran arkadaşın.',
+      hero_lead: 'Minshie; 6 özgün pixel-chibi maskot (10 kürk varyantı), otomatik patlamış mısır Sinema Modu, çevrimdışı Yağmur ve Şömine ses mikseri, interaktif oyuncaklar ve dahili Piksel Stüdyosu sunar.',
+      cta_android: 'Android APK indir (Ücretsiz)', cta_browse: 'Maskotlara göz at',
+      trust_free: 'Android’de ücretsiz, reklamsız', trust_perm: 'Android’de 0 internet izni', trust_lang: '10 dil dahili',
+      mock_playing: 'Şimdi oynatılıyor: Sıcak Belgesel', mock_sub: 'Tıklama geçirgenliği aktif (Quick Tile veya 5-tık ile ertele)',
       pose_roam: 'Gezin', pose_cinema: 'Sinema', pose_music: 'Müzik', pose_sleep: 'Uyku',
       toy_yarn: 'Yün at', toy_boba: 'Boba bırak', toy_pet: 'Okşa (+XP)',
       stage_note: 'Okşamak için maskota dokun ya da kovalaması için oyuncak at.',
       roster_title: '6 özgün maskot (10 kürk varyantı)',
-      roster_sub: 'Yukarıdaki canlı sahnede denemek için bir maskot veya kürk seç. Tüm karakterler Sinema mısır pozu ve Shimeji .ZIP uyumluluğuyla gelir.',
+      roster_sub: 'Yukarıdaki canlı sahnede denemek için bir maskot veya kürk seç. Tüm karakterler Sinema mısır pozuyla gelir.',
       feat_title: 'Odaklanma, film ve piksel sanatı için',
-      feat_sub: 'Windows’ta yerel C# WPF ve Android’de Kotlin Compose ile bulut bağımlılığı olmadan çalışır.',
+      feat_sub: 'Hesap veya bulut bağımlılığı olmadan tamamen çevrimdışı çalışır.',
       f_ambient_title: 'Çevrimdışı prosedürel ortam sesi mikseri',
-      f_ambient_body: 'Harici ses dosyası olmadan canlı sentezlenen Yağmur, Şömine, Kafe uğultusu ve Lofi çanlarını karıştır. Tam ekran oyunlarda CPU %0 olacak şekilde otomatik susar.',
+      f_ambient_body: 'Harici ses paketi olmadan canlı sentezlenen Yağmur, Şömine, Kafe uğultusu ve Lofi çanlarını karıştır.',
       audio_play: 'Ortam sesini dinle', audio_stop: 'Sesi durdur',
       preset_rain: 'Yağmurlu çalışma', preset_hearth: 'Şömine', preset_cafe: 'Kafe', preset_off: 'Sustur',
       mix_rain: 'Yağmur', mix_fire: 'Şömine', mix_cafe: 'Kafe sesi', mix_chimes: 'Lofi çan',
-      f_cinema_title: 'Sese duyarlı Sinema Modu (PC ve Android)',
-      f_cinema_body: 'YouTube, Netflix, Twitch ve VLC’de ses çalarken maskot köşede patlamış mısırıyla tıklama geçirgen kalır. Ctrl+Alt+C, 5-tık veya Quick Tile ile istediğin an ertele.',
-      f_toys_title: 'Masaüstü oyuncakları ve yerel rozetler',
-      f_toys_body: 'Masaüstüne yün topu at veya boba ikramı bırak. Maskotlar koşup oynayarak XP kazandırır ve bulut baskısı olmadan 7 yerel rozet açar.',
-      f_studio_title: 'Piksel ve Stil Stüdyosu + çevrimdışı .ZIP aktarımı',
-      f_studio_body: 'Soğan zarı ve Nearest-Neighbor (32/64/128px) ile sprite çiz, özel PNG aksesuarları hizala. Kayıpsız .ZIP çıktısını hesap gerektirmeden PC ve Android arasında aktar.',
-      clarify_rule: 'Tam ekran video ve tam ekran oyun farkı: Ses çalan tam ekran YouTube, Netflix veya VLC videolarında Sinema Modu maskotu köşede tıklama geçirgen tutar. Herhangi bir monitörde tam ekran veya çerçevesiz oyun açıldığında Minshie fizik ve sesi %0 CPU uyku moduna alır.',
-      pricing_title: 'PC’de tek seferlik fiyat, Android’de ücretsiz',
-      pricing_sub: 'Gacha yok, abonelik yok, hesap zorunluluğu yok.',
-      price_once: 'tek seferlik (bölgesel fiyatlandırma)', price_free: 'Ücretsiz', price_adfree: 'reklamsız · 0 internet izni',
-      pc_b1: '6 özgün maskotun tamamı (10 kürk varyantı) + Shimeji .ZIP içe aktarma',
-      pc_b2: 'Sese duyarlı Sinema Modu (Ctrl+Alt+C erteleme) ve çevrimdışı ortam mikseri',
-      pc_b3: 'Piksel Stüdyo (32/64/128px), Stil Stüdyosu, özel PNG aksesuarlar ve oyuncaklar',
-      pc_b4: 'Tüm monitörlerde tam ekran ve UWP oyunlarda %0 CPU uyku',
-      and_b1: '6 maskot (10 kürk) + manuel çevrimdışı .ZIP aktarımı',
-      and_b2: 'Ön plan video uygulaması ve ses algılamalı Sinema Modu (Quick Tile erteleme)',
-      and_b3: 'Çevrimdışı PCM ortam mikseri, Pomodoro sayacı ve özel PNG aksesuarlar',
-      and_b4: 'APK manifestinde doğrulanabilir sıfır INTERNET izni',
-      cta_steam_card: 'Steam durumu', cta_android_card: 'APK indir (v2.2.1)',
-      patreon_title: 'Topluluk desteği (Patreon)',
-      patreon_sub: 'Tüm özellikler ve maskotlar herkese açık kalır. Destekçiler yeni ücretsiz karakterleri, çevirileri ve aylık topluluk çekilişlerini fonlar.',
-      patreon_t1_name: 'Desk Buddy', patreon_t1_desc: 'Çevrimdışı Topluluk Teşekkürlerinde isim, Discord Destekçi rolü ve erken sürüm notları.',
-      patreon_t2_name: 'Mochi & Boba Club', patreon_t2_desc: 'Tüm Desk Buddy ayrıcalıkları, aylık ücretsiz maskot ve aksesuar oylaması ve erken .zip önizlemeleri.',
-      patreon_t3_name: 'Pixel Atelier', patreon_t3_desc: 'Tüm Club ayrıcalıkları, ham katmanlı maskot şablonları ve aylık Topluluk Maskot Çekilişi hakkı.',
-      cta_patreon: 'Patreon’da destekle',
-      press_title: 'Steamworks basın kiti', press_sub: 'İçerik üreticileri ve basın için yüksek çözünürlüklü mağaza kapsülleri.',
+      f_cinema_title: 'Sese duyarlı Sinema Modu',
+      f_cinema_body: 'Video uygulamalarında (YouTube, Netflix, Twitch, VLC) ses çalarken maskot köşede patlamış mısırıyla tıklama geçirgen kalır. Quick Tile veya 5-tık ile istediğin an ertele.',
+      f_studio_title: 'Oluşturma ve Piksel Stüdyosu',
+      f_studio_body: 'Soğan zarı ve Nearest-Neighbor (32/64/128px) ile sprite çiz, özel PNG aksesuarlar ekle ve hesap gerekmeden kayıpsız Shimeji .ZIP dışa aktar.',
+      dl_title: 'Minshie’yi Android’de dene',
+      pc_later: 'PC sürümü: daha sonra gelecek',
+      feedback_line: 'Denedin mi? Kafanı karıştıran yerleri bize söyle.',
       footer_meta: 'Yalnızca yerel depolama. Android’de ağ izni yok.',
-      steam_modal_title: 'Steam mağaza sayfası incelemede',
-      steam_modal_body: 'Minshie PC Sürümü (tek seferlik $6.99 ve bölgesel fiyatlandırma) Steam yayınına hazırlanıyor. Mağaza sayfası tamamlanırken basın kitini inceleyebilir veya ücretsiz Android APK’yı hemen indirebilirsin.',
-      steam_modal_press: 'Basın kitini gör', steam_modal_close: 'Kapat',
       theme_dark: 'Koyu', theme_light: 'Açık'
     }
   };
   ['zh', 'ru', 'es', 'pt', 'de', 'fr', 'ja', 'ko'].forEach((code) => {
     I18N[code] = Object.assign({}, I18N.en);
   });
-  Object.assign(I18N.zh, { nav_mascots: '吉祥物', nav_features: '功能', nav_pricing: 'PC 与 Android', nav_press: '媒体包', hero_title: '陪你一起看电影的治愈系桌面伙伴。', cta_android: '下载 Android APK (免费)', theme_dark: '深色', theme_light: '浅色', footer_meta: '仅本地存储，Android 无网络权限。' });
-  Object.assign(I18N.ru, { nav_mascots: 'Маскоты', nav_features: 'Функции', nav_pricing: 'ПК и Android', nav_press: 'Пресс-кит', hero_title: 'Уютный друг на рабочем столе, который смотрит фильмы с тобой.', cta_android: 'Скачать Android APK (Бесплатно)', theme_dark: 'Тёмная', theme_light: 'Светлая', footer_meta: 'Только локальное хранение. Без доступа к сети на Android.' });
-  Object.assign(I18N.es, { nav_mascots: 'Mascotas', nav_features: 'Funciones', nav_pricing: 'PC y Android', nav_press: 'Press kit', hero_title: 'Un compañero acogedor que ve películas contigo.', cta_android: 'Descargar APK Android (Gratis)', theme_dark: 'Oscuro', theme_light: 'Claro', footer_meta: 'Solo almacenamiento local. Sin permiso de red en Android.' });
-  Object.assign(I18N.pt, { nav_mascots: 'Mascotes', nav_features: 'Recursos', nav_pricing: 'PC e Android', nav_press: 'Press kit', hero_title: 'Um companheiro fofo que assiste filmes com você.', cta_android: 'Baixar APK Android (Grátis)', theme_dark: 'Escuro', theme_light: 'Claro', footer_meta: 'Apenas armazenamento local. Sem permissão de rede no Android.' });
-  Object.assign(I18N.de, { nav_mascots: 'Maskottchen', nav_features: 'Funktionen', nav_pricing: 'PC & Android', nav_press: 'Pressekit', hero_title: 'Ein gemütlicher Desktop-Gefährte für Filmabende.', cta_android: 'Android APK laden (Kostenlos)', theme_dark: 'Dunkel', theme_light: 'Hell', footer_meta: 'Nur lokaler Speicher. Keine Netzwerkberechtigung auf Android.' });
-  Object.assign(I18N.fr, { nav_mascots: 'Mascottes', nav_features: 'Fonctions', nav_pricing: 'PC & Android', nav_press: 'Kit presse', hero_title: 'Un compagnon cosy qui regarde des films avec vous.', cta_android: 'Télécharger APK Android (Gratuit)', theme_dark: 'Sombre', theme_light: 'Clair', footer_meta: 'Stockage local uniquement. Aucune autorisation réseau sur Android.' });
-  Object.assign(I18N.ja, { nav_mascots: 'マスコット', nav_features: '機能', nav_pricing: 'PC・Android', nav_press: 'プレスキット', hero_title: '一緒に映画を観てくれる、やさしいデスクトップの相棒。', cta_android: 'Android APK ダウンロード (無料)', theme_dark: 'ダーク', theme_light: 'ライト', footer_meta: 'ローカル保存のみ。Android ネットワーク権限なし。' });
-  Object.assign(I18N.ko, { nav_mascots: '마스코트', nav_features: '기능', nav_pricing: 'PC & Android', nav_press: '프레스킷', hero_title: '함께 영화를 봐주는 포근한 데스크톱 친구.', cta_android: 'Android APK 다운로드 (무료)', theme_dark: '다크', theme_light: '라이트', footer_meta: '로컬 저장 전용. Android 네트워크 권한 없음.' });
+  Object.assign(I18N.zh, { nav_mascots: '吉祥物', nav_features: '功能', nav_download: '下载', hero_title: '陪你一起看电影的治愈系屏幕伙伴。', cta_android: '下载 Android APK (免费)', theme_dark: '深色', theme_light: '浅色', footer_meta: '仅本地存储，Android 无网络权限。' });
+  Object.assign(I18N.ru, { nav_mascots: 'Маскоты', nav_features: 'Функции', nav_download: 'Скачать', hero_title: 'Уютный друг на экране, который смотрит фильмы с тобой.', cta_android: 'Скачать Android APK (Бесплатно)', theme_dark: 'Тёмная', theme_light: 'Светлая', footer_meta: 'Только локальное хранение. Без доступа к сети на Android.' });
+  Object.assign(I18N.es, { nav_mascots: 'Mascotas', nav_features: 'Funciones', nav_download: 'Descargar', hero_title: 'Un compañero acogedor que ve películas contigo.', cta_android: 'Descargar APK Android (Gratis)', theme_dark: 'Oscuro', theme_light: 'Claro', footer_meta: 'Solo almacenamiento local. Sin permiso de red en Android.' });
+  Object.assign(I18N.pt, { nav_mascots: 'Mascotes', nav_features: 'Recursos', nav_download: 'Baixar', hero_title: 'Um companheiro fofo que assiste filmes com você.', cta_android: 'Baixar APK Android (Grátis)', theme_dark: 'Escuro', theme_light: 'Claro', footer_meta: 'Apenas armazenamento local. Sem permissão de rede no Android.' });
+  Object.assign(I18N.de, { nav_mascots: 'Maskottchen', nav_features: 'Funktionen', nav_download: 'Download', hero_title: 'Ein gemütlicher Bildschirm-Gefährte für Filmabende.', cta_android: 'Android APK laden (Kostenlos)', theme_dark: 'Dunkel', theme_light: 'Hell', footer_meta: 'Nur lokaler Speicher. Keine Netzwerkberechtigung auf Android.' });
+  Object.assign(I18N.fr, { nav_mascots: 'Mascottes', nav_features: 'Fonctions', nav_download: 'Télécharger', hero_title: 'Un compagnon cosy qui regarde des films avec vous.', cta_android: 'Télécharger APK Android (Gratuit)', theme_dark: 'Sombre', theme_light: 'Clair', footer_meta: 'Stockage local uniquement. Aucune autorisation réseau sur Android.' });
+  Object.assign(I18N.ja, { nav_mascots: 'マスコット', nav_features: '機能', nav_download: 'ダウンロード', hero_title: '一緒に映画を観てくれる、やさしい画面の相棒。', cta_android: 'Android APK ダウンロード (無料)', theme_dark: 'ダーク', theme_light: 'ライト', footer_meta: 'ローカル保存のみ。Android ネットワーク権限なし。' });
+  Object.assign(I18N.ko, { nav_mascots: '마스코트', nav_features: '기능', nav_download: '다운로드', hero_title: '함께 영화를 봐주는 포근한 화면 친구.', cta_android: 'Android APK 다운로드 (무료)', theme_dark: '다크', theme_light: '라이트', footer_meta: '로컬 저장 전용. Android 네트워크 권한 없음.' });
 
   const YARN_SVG = '<svg width="26" height="26" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#E06B84" stroke="#241D1F" stroke-width="1.2"/><path d="M4 6 Q8 4 12 7 M3.5 9.5 Q8 8 12.5 10.5 M5.5 12 Q9 10.5 11.5 5" fill="none" stroke="#FFFDF9" stroke-width="1.1"/></svg>';
   const BOBA_SVG = '<svg width="26" height="26" viewBox="0 0 16 16" aria-hidden="true"><rect x="7" y="1" width="2" height="5" fill="#5F9A77"/><path d="M4 5 H12 L11 14 H5 Z" fill="#F0BA68" stroke="#241D1F" stroke-width="1.2"/><circle cx="6.6" cy="12" r="1" fill="#241D1F"/><circle cx="9.4" cy="12" r="1" fill="#241D1F"/><circle cx="8" cy="10.2" r="1" fill="#241D1F"/></svg>';
@@ -893,8 +673,6 @@
   const stageStatus = document.getElementById('stage-status');
   const xpCounter = document.getElementById('xp-counter');
   const rosterGrid = document.getElementById('roster-grid');
-  const steamModal = document.getElementById('steam-modal');
-  const steamModalClose = document.getElementById('steam-modal-close');
 
   function t(key) {
     return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
@@ -1182,29 +960,8 @@
     }
   }
 
-  function openSteamModal() {
-    if (!steamModal) return;
-    steamModal.hidden = false;
-    if (steamModalClose) steamModalClose.focus();
-  }
-  function closeSteamModal() {
-    if (steamModal) steamModal.hidden = true;
-  }
-
   themeBtn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
   langSelect.addEventListener('change', (e) => applyLanguage(e.target.value));
-
-  document.querySelectorAll('[data-open-steam-modal]').forEach((el) => {
-    el.addEventListener('click', (e) => { e.preventDefault(); openSteamModal(); });
-  });
-  if (steamModalClose) steamModalClose.addEventListener('click', closeSteamModal);
-  if (steamModal) {
-    steamModal.addEventListener('click', (e) => { if (e.target === steamModal) closeSteamModal(); });
-    steamModal.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', closeSteamModal));
-  }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && steamModal && !steamModal.hidden) closeSteamModal();
-  });
 
   document.querySelectorAll('.pose-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
